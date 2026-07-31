@@ -7,8 +7,8 @@ use App\FileValidator\Objects\ValidationResult;
 
 class FileValidator
 {
-    private bool $isValid;
-    private array $errors;
+    protected bool $isValid;
+    protected array $errors;
     protected FileData $fileData;
     protected array $rules = [];
 
@@ -35,12 +35,12 @@ class FileValidator
         return $this->getValidatedData();
     }
 
-    private function addError(array $errors): void
+    protected function addError(array $errors): void
     {
         $this->errors = array_merge($this->errors, $errors);
     }
 
-    private function getValidatedData(): ValidationResult
+    protected function getValidatedData(): ValidationResult
     {
         return (new ValidationResult(isValid: $this->isValid, errors: $this->errors));
     }

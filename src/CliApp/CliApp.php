@@ -16,10 +16,10 @@ class CliApp
     public FileValidator $fileValidator;
     public StorageServiceInterface $storage;
 
-    private int $tenantId;
-    private array $validationRules = [];
+    protected int $tenantId;
+    protected array $validationRules = [];
 
-    private array $filesData = [];
+    protected array $filesData = [];
 
     public function run()
     {
